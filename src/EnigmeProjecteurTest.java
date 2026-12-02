@@ -6,8 +6,17 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
+/**
+ * Fanny Bouffard
+ * Tests unitaires JUnit 5 pour la classe {@link EnigmeProjecteur}.
+ * Vérifie la résolution de l'énigme, les malus de temps en cas d'erreur et l'utilisation de la lampe.
+ */
 class EnigmeProjecteurTest {
 
+    /**
+     * Vérifie que l'allumage de la lampe suivi de la combinaison {@code 312} exécute
+     * {@link EnigmeProjecteur#jouer()} sans lever d'exception.
+     */
     @Test
     void testBonneReponse() {
         Chronometre chrono = new Chronometre(100);
@@ -29,6 +38,10 @@ class EnigmeProjecteurTest {
         }
     }
 
+    /**
+     * Vérifie qu'une combinaison erronée suivie de {@code 312} applique un malus de 10 secondes
+     * sur le chronomètre.
+     */
     @Test
     void testMauvaiseReponse() {
         Chronometre chrono = new Chronometre(100);
@@ -56,6 +69,10 @@ class EnigmeProjecteurTest {
         }
     }
 
+    /**
+     * Vérifie que deux mauvaises combinaisons consécutives avant {@code 312} entraînent
+     * un malus cumulé de 20 secondes.
+     */
     @Test
     void testPlusieursMauvaisesReponses() {
         Chronometre chrono = new Chronometre(100);
@@ -83,6 +100,10 @@ class EnigmeProjecteurTest {
         }
     }
 
+    /**
+     * Vérifie l'exécution de {@link EnigmeProjecteur#jouer()} lors de l'utilisation de la lampe
+     * torche (la consommation de batterie de 100 % à 90 % étant reflétée dans l'affichage console).
+     */
     @Test
     void testBatterieInitiale() {
         Chronometre chrono = new Chronometre(100);
@@ -109,5 +130,3 @@ class EnigmeProjecteurTest {
         }
     }
 }
-
-

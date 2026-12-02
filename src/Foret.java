@@ -1,36 +1,43 @@
 package src;
 
-import java.util.Scanner;
-
+/**
+ * Représente le sixième et dernier niveau de l'Escape Game : la forêt.
+ * 
+ * Le joueur doit résoudre une énigme finale composée de cinq chiffres
+ * correspondant aux indices découverts dans les cinq lieux précédents.
+ * 
+ * Le joueur doit trouver le bon code avant que le chronomètre arrive à zéro.
+ *
+ * @author Ramy Djama
+ * @version 2.0
+ * @see Piece
+ * @see Jouable
+ * @see Chronometre
+ * @see EnigmeCinqSouvenirs
+ */
 public class Foret extends Piece implements Jouable {
 
+    /** Chronomètre utilisé pour gérer le temps restant du joueur. */
     private Chronometre chrono;
-    private boolean enigmeFinaleResolue = false;
-    private int nbErreurs = 0;
 
-    // Code final à 5 chiffres : un chiffre par niveau précédent.
-    // ATTENTION : valeurs PROVISOIRES, à remplacer quand les autres niveaux seront finalisés.
-    // Cinéma (ticket 443) -> 1er chiffre : 4
-    // Hôpital (dossier médical) -> à définir : 5 (provisoire)
-    // Pièce glacée (bon réactif = choix n°2, CaCl2) -> 2
-    // Chambre rose (séquence 4271) -> 1er chiffre : 4
-    // Cave (coffre) -> à définir : 7 (provisoire)
-    private static final String CODE_FINAL = "45247";
+    /** Énigme finale du niveau. */
+    private EnigmeCinqSouvenirs enigmeFinale;
 
-    // Indices progressifs (après 1, 2 et 3 erreurs)
-    private static final String[] INDICES = {
-        "Indice 1 : Le code contient cinq chiffres, un par lieu que vous avez traversé.",
-        "Indice 2 : Les chiffres suivent l'ordre de votre parcours : Cinéma, Hôpital, Pièce glacée, Chambre rose, Cave.",
-        "Indice 3 : Cinéma = 1er chiffre du ticket. Pièce glacée = numéro du bon réactif. Chambre rose = 1er chiffre de la séquence de la boîte à musique."
-    };
-
-    // Constructeur
-    
+    /**
+     * Construit le niveau de la forêt et initialise son chronomètre
+     * ainsi que son énigme.
+     *
+     * @param chrono chronomètre utilisé pendant le niveau
+     */
     public Foret(Chronometre chrono) {
         super("Foret", 6);
         this.chrono = chrono;
+        this.enigmeFinale = new EnigmeCinqSouvenirs(chrono);
     }
 
+    /**
+     * Affiche la description narrative du dernier niveau.
+     */
     @Override
     public void afficherDescription() {
         System.out.println("====================================");
@@ -43,15 +50,19 @@ public class Foret extends Piece implements Jouable {
         System.out.println("====================================\n");
     }
 
-    // Jouer le niveau
-    @Override 
+    /**
+     * Lance le déroulement du niveau final.
+     *
+     * Affiche la description, lance l'énigme des cinq souvenirs
+     * puis détermine la fin du jeu en fonction de l'état du chronomètre.
+     */
+    @Override
     public void jouerNiveau() {
-
-        Scanner scanner = new Scanner(System.in);
 
         afficherDescription();
 
-        enigmeCinqSouvenirs(scanner);
+        enigmeFinale.afficherNom();
+        enigmeFinale.jouer();
 
         if (chrono.estTermine()) {
             finMortelle();
@@ -60,56 +71,9 @@ public class Foret extends Piece implements Jouable {
         }
     }
 
-    // Enigme finale : les cinq souvenirs
-    private void enigmeCinqSouvenirs(Scanner scanner) {
-
-        System.out.println("\nENIGME FINALE : LES CINQ SOUVENIRS");
-        pause(1000);
-        System.out.println("Le portail est verrouillé par un cadenas à cinq chiffres.");
-        System.out.println("Gravés sur le métal, cinq symboles vous rappellent votre parcours :");
-        System.out.println("1. Le cinéma        : un indice de la dernière séance");
-        System.out.println("2. L'hôpital        : une information du dossier médical");
-        System.out.println("3. La pièce glacée  : la réaction chimique");
-        System.out.println("4. La chambre rose  : la boîte à musique");
-        System.out.println("5. La cave          : un indice découvert pendant l'exploration");
-        System.out.println("\nLe brouillard s'épaissit autour de vous...");
-
-        while (!enigmeFinaleResolue && !chrono.estTermine()) {
-
-            System.out.println("\nTemps restant : " + chrono.tempsRestant() + " secondes");
-            System.out.print("Entrez le code à cinq chiffres : ");
-            String reponse = scanner.nextLine().trim();
-
-            if (!reponse.matches("\\d{5}")) {
-
-                System.out.println("Le cadenas attend exactement cinq chiffres.");
-
-            } else if (reponse.equals(CODE_FINAL)) {
-
-                System.out.println("Le cadenas s'ouvre dans un déclic...");
-                enigmeFinaleResolue = true;
-
-            } else {
-
-                nbErreurs++;
-                System.out.println("Le cadenas reste fermé. Le brouillard se rapproche...");
-                System.out.println("Mauvaise réponse ! Vous perdez 10 secondes.");
-                chrono.ajouterMalus(10);
-                donnerIndice();
-            }
-        }
-    }
-
-    // Indices progressifs : 1 indice par erreur, jusqu'à 3
-    private void donnerIndice() {
-        if (nbErreurs <= INDICES.length) {
-            System.out.println("\n" + INDICES[nbErreurs - 1]);
-        } else {
-            System.out.println("\nPlus d'indice disponible. Essayez encore !");
-        }
-    }
-
-    // Fin vivante
+    /**
+     * Affiche la fin positive du jeu lorsque le joueur réussit à s'échapper.
+     */
     private void finVivante() {
         System.out.println("\nLe portail métallique s'ouvre lentement.");
         System.out.println("Le brouillard se dissipe et la lumière du jour vous aveugle.");
@@ -118,7 +82,9 @@ public class Foret extends Piece implements Jouable {
         System.out.println("\n=== FIN : VOUS ETES LIBRE ===");
     }
 
-    // Fin mortelle
+    /**
+     * Affiche la fin du jeu lorsque le chronomètre arrive à zéro.
+     */
     private void finMortelle() {
         System.out.println("\nLe chronomètre atteint zéro...");
         pause(1000);
@@ -128,7 +94,11 @@ public class Foret extends Piece implements Jouable {
         System.out.println("\n=== FIN : VOUS N'AVEZ PAS SURVECU ===");
     }
 
-    // Petite pause pour l'ambiance
+    /**
+     * Met temporairement le programme en pause.
+     *
+     * @param millisecondes durée de la pause en millisecondes
+     */
     private void pause(int millisecondes) {
         try {
             Thread.sleep(millisecondes);
@@ -138,12 +108,13 @@ public class Foret extends Piece implements Jouable {
     }
 
     /**
- * Vérifie si le joueur a réussi l'énigme finale
- * avant la fin du chronomètre.
- *
- * @return true si le joueur s'est échappé, false sinon
- */
-public boolean estTerminee() {
-    return enigmeFinaleResolue && !chrono.estTermine();
-}
+     * Vérifie si le joueur a réussi l'énigme finale
+     * avant la fin du chronomètre.
+     *
+     * @return true si l'énigme est résolue et que le chronomètre
+     *         n'est pas terminé, false sinon
+     */
+    public boolean estTerminee() {
+        return enigmeFinale.estResolue() && !chrono.estTermine();
+    }
 }
