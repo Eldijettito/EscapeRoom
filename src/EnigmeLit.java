@@ -1,12 +1,29 @@
 package src;
 import java.util.Scanner;
-
+/**
+ * Deuxième énigme de la cave : la fouille de la zone de réveil.
+ * Le joueur doit choisir entre fouiller le lit de camp (fausse piste) et
+ * examiner le squelette, qui lui donne le deuxième chiffre du code du coffre.
+ *
+ * @author Bryann Levarlet
+ */
 public class EnigmeLit extends Enigme {
-
+/**
+     * Construit l'énigme de la fouille et lui associe le chronomètre du jeu.
+     *
+     * @param chrono le chronomètre partagé
+     */
     public EnigmeLit(Chronometre chrono) {
         super("Fouille de la Zone de Réveil", chrono);
     }
-
+    /**
+     * Lance l'énigme de la fouille.
+     * <p>
+     * Propose au joueur deux choix : fouiller le lit (leurre sans indice) ou
+     * examiner le squelette (indice trouvé, chiffre {@code 3}). Le menu est
+     * redemandé tant que le joueur n'a pas choisi le squelette, y compris
+     * après une saisie invalide.
+     */
     @Override
     public void jouer() {
         Scanner scanner = new Scanner(System.in);

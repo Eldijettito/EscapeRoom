@@ -4,9 +4,13 @@ import java.util.ArrayList;
 /**
  * Représente la Cave, niveau du jeu.
  * Le joueur doit traverser les étapes et résoudre les énigmes pour s'échapper.
+ *
+ * @author Bryann Levarlet
  */
 public class Cave extends Piece implements Jouable {
+   /**Chronomètre partagé par toutes les énigmes de la cave. */
     private final Chronometre chrono;
+    /** État de la porte principale : verrouillée tant que toutes les énigmes ne sont pas résolues. */
     private EtatChambre etat = EtatChambre.VERROUILLEE;
 
     /**
@@ -18,7 +22,10 @@ public class Cave extends Piece implements Jouable {
         super("Cave", 5);
         this.chrono = chrono;
     }
-
+     /**
+     * Affiche le titre du niveau et le texte d'introduction
+     * qui plonge le joueur dans l'ambiance de la cave.
+     */
     @Override
     public void afficherDescription() {
         Affichage.titre("Niveau 5 : LA CAVE");
@@ -29,7 +36,17 @@ public class Cave extends Piece implements Jouable {
         
         Affichage.separation();
     }
-
+    /**
+     * Lance le niveau de la cave.
+     * <p>
+     * Les énigmes s'enchaînent dans un ordre fixe : Morse, lit, bibliothèque,
+     * petite salle puis coffre. Le niveau s'arrête sur un game over dès que
+     * le chronomètre est écoulé. Si toutes les énigmes sont résolues
+     * à temps, la porte principale s'ouvre.
+     * <p>
+     * Si la cave est déjà terminée, un message est affiché et rien d'autre
+     * n'est exécuté.
+     */
     @Override
     public void jouerNiveau() {
         if (estTerminee()) {
@@ -64,7 +81,10 @@ public class Cave extends Piece implements Jouable {
 
         ouvrirPorte();
     }
-
+    /**
+     * Ouvre la porte principale de la cave et affiche le message de victoire.
+     * N'a d'effet que si la porte est encore verrouillée.
+     */
     private void ouvrirPorte() {
         if (etat == EtatChambre.VERROUILLEE) {
             etat = EtatChambre.OUVERTE;
@@ -72,7 +92,11 @@ public class Cave extends Piece implements Jouable {
                                "Vous vous enfuyez de la cave en courant !");
         }
     }
-
+    /**
+     * Indique si la cave a été terminée.
+     * 
+     * @return {@code true} si la porte principale est ouverte, {@code false} sinon
+     */
     public boolean estTerminee() {
         return etat == EtatChambre.OUVERTE;
     }
