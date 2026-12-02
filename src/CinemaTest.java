@@ -1,13 +1,19 @@
-
 package src;
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
+/**
+ * Fanny Bouffard
+ * Tests unitaires JUnit 5 pour la classe {@link Cinema}.
+ * Vérifie l'état initial, la résolution complète du niveau et les cas limites liés au chronomètre.
+ */
 class CinemaTest {
 
+    /**
+     * Vérifie qu'une instance de {@link Cinema} n'est pas marquée comme terminée juste après sa création.
+     */
     @Test
     void testCinemaNonTermineAuDepart() {
         Chronometre chrono = new Chronometre(100);
@@ -17,6 +23,10 @@ class CinemaTest {
         assertFalse(cinema.estTerminee());
     }
 
+    /**
+     * Vérifie que le niveau passe à l'état terminé lorsque les trois énigmes sont résolues
+     * via une entrée standard simulée.
+     */
     @Test
     void testCinemaTermineApresResolutionDesEnigmes() {
         Chronometre chrono = new Chronometre(100);
@@ -46,6 +56,9 @@ class CinemaTest {
         }
     }
 
+    /**
+     * Vérifie l'état de {@link Cinema} lorsqu'un niveau n'a pas encore été achevé.
+     */
     @Test
     void testCinemaDejaTermine() {
         Chronometre chrono = new Chronometre(100);
@@ -57,6 +70,9 @@ class CinemaTest {
         assertFalse(cinema.estTerminee());
     }
 
+    /**
+     * Vérifie le comportement lorsque le chronomètre est déjà écoulé avant le lancement du niveau.
+     */
     @Test
     void testChronometreTermineAvantLeDebut() {
         Chronometre chrono = new Chronometre(100);

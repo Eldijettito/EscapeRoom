@@ -1,13 +1,20 @@
 package src;
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 
+/**
+ *Fanny Bouffard
+ * Tests unitaires JUnit 5 pour la classe {@link EnigmeTicket}.
+ * Vérifie la résolution immédiate et l'application des pénalités de temps en cas d'erreurs.
+ */
 class EnigmeTicketTest {
 
+    /**
+     * Vérifie que la saisie directe du bon code ({@code 443}) exécute {@link EnigmeTicket#jouer()}
+     * sans lever d'exception.
+     */
     @Test
     void testBonneReponse() {
         Chronometre chrono = new Chronometre(100);
@@ -29,6 +36,10 @@ class EnigmeTicketTest {
         }
     }
 
+    /**
+     * Vérifie qu'une mauvaise réponse suivie du bon code applique un malus de 10 secondes
+     * sur le chronomètre.
+     */
     @Test
     void testMauvaiseReponse() {
         Chronometre chrono = new Chronometre(100);
@@ -56,6 +67,10 @@ class EnigmeTicketTest {
         }
     }
 
+    /**
+     * Vérifie que deux mauvaises réponses consécutives avant la bonne réponse entraînent
+     * un malus cumulé de 20 secondes.
+     */
     @Test
     void testPlusieursMauvaisesReponses() {
         Chronometre chrono = new Chronometre(100);
@@ -82,5 +97,5 @@ class EnigmeTicketTest {
             System.setIn(ancienneEntree);
         }
     }
-    
+
 }
