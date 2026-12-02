@@ -19,7 +19,7 @@ if (!cinema.estTerminee() || chrono.estTermine()) {
     return;
 }
 
-ChambreFroide chambreFroide = new ChambreFroide(chrono);
+PieceGlacee chambreFroide = new PieceGlacee(chrono);
 chambreFroide.jouerNiveau();
 
 if (!chambreFroide.estTerminee() || chrono.estTermine()) {
