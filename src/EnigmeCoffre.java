@@ -1,12 +1,28 @@
 package src;
 import java.util.Scanner;
-
+/**
+ * Énigme finale de la cave : le coffre de la salle principale.
+ * Le joueur doit saisir le code à 4 chiffres reconstitué grâce aux indices
+ * récupérés dans les énigmes précédentes. Il récupère alors la clé de la porte de sortie.
+ *
+ * @author Bryann Levarlet
+ */
 public class EnigmeCoffre extends Enigme {
-
+ /**
+     * Construit l'énigme du coffre et lui associe le chronomètre du jeu.
+     *
+     * @param chrono le chronomètre partagé
+     */
     public EnigmeCoffre(Chronometre chrono) {
         super("Le Coffre de la Salle Principale", chrono);
     }
-
+      /**
+     * Lance l'énigme du coffre.
+     * <p>
+     * Demande au joueur de saisir le code à 4 chiffres tant qu'il n'est pas correct.
+     * Chaque mauvaise saisie affiche un message d'échec, et l'énigme ne se termine
+     * que lorsque le bon code est trouvé.
+     */
     @Override
     public void jouer() {
         Scanner scanner = new Scanner(System.in);
@@ -19,12 +35,12 @@ public class EnigmeCoffre extends Enigme {
             System.out.print("Entrez le code à 4 chiffres du coffre : ");
             String codeSaisi = scanner.nextLine().trim();
 
-            if (codeSaisi.equals("7359")) {
+            if (codeSaisi.equals("7352")) {
                 Affichage.reussite("CLIC ! Le coffre s'ouvre ! Vous récupérez la grande clé de la porte de sortie !");
                 codeTrouve = true;
             } else {
                 Affichage.echec("Bip rouge ! Le code est incorrect. Le coffre reste verrouillé.");
-                // Optionnel : vous pouvez ajouter un malus de temps ici si vous le souhaitez
+                // Optionnel :on peut ajouter un malus de temps ici si vous le souhaitez
                 // chrono.ajouterMalus(10); 
             }
         }

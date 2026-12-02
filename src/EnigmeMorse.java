@@ -1,12 +1,29 @@
 package src;
 import java.util.Scanner;
-
+/**
+ * Première énigme de la cave : la porte fermée et le terminal en Morse.
+ * Le joueur doit déchiffrer le signal Morse affiché sur le terminal, à l'aide
+ * du mémo de correspondance, pour obtenir le premier chiffre du code du coffre.
+ *
+ * @author Bryann Levarlet
+ */
 public class EnigmeMorse extends Enigme {
-
+/**
+     * Construit l'énigme du Morse et lui associe le chronomètre du jeu.
+     *
+     * @param chrono le chronomètre partagé
+     */
     public EnigmeMorse(Chronometre chrono) {
         super("La Porte et le Morse", chrono);
     }
-
+    /**
+     * Lance l'énigme du Morse.
+     * <p>
+     * Affiche le signal et le mémo de correspondance, puis demande une seule
+     * réponse au joueur. Quelle que soit cette réponse, l'énigme se termine
+     * et le chiffre {@code 7} est donné au joueur : une mauvaise réponse
+     * affiche simplement un message d'échec.
+     */
     @Override
     public void jouer() {
         Scanner scanner = new Scanner(System.in);

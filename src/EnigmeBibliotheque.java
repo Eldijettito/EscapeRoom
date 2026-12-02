@@ -22,7 +22,7 @@ public class EnigmeBibliotheque extends Enigme {
             // On suppose que la bonne réponse est 3 (d'après le calcul VIII / II - I)
             if (reponse.equals("3")) {
                 Affichage.reussite("Clic ! Un tiroir secret s'ouvre dans le bois de la bibliothèque !\n" +
-                                   "À l'intérieur, vous découvrez le chiffre de l'indice : [ 9 ] et une petite clé rouillée.");
+                                   "À l'intérieur, vous découvrez le chiffre de l'indice : [ 5 ] et une petite clé rouillée.");
                 reussite = true;
             } else {
                 Affichage.echec("Ce n'est pas la bonne réponse. Le mécanisme reste verrouillé, réessayez.");
