@@ -9,6 +9,7 @@ public class ChambreFroide extends Piece implements Jouable {
     private boolean enigme3Resolu = false;
     private final Chronometre chrono;
 
+
     private int batterie = 100;
     private int malusTemps = 0;
  
