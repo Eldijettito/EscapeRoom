@@ -2,6 +2,7 @@ package src;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import java.util.Scanner;
 
 /**
  * Regroupe les test unitaire de Chambre Rose
@@ -18,7 +19,8 @@ public class ChambreRoseTest {
     @Test
     void testChambreNonTermineeAuDepart() {
         Chronometre chrono = new Chronometre(100);
-        ChambreRose chambre = new ChambreRose(chrono);
+        Scanner scanner = new Scanner(System.in);
+        ChambreRose chambre = new ChambreRose(chrono, scanner);
 
         assertFalse(chambre.estTerminee());
     }
@@ -29,7 +31,8 @@ public class ChambreRoseTest {
     @Test
     void testNomChambre() {
         Chronometre chrono = new Chronometre(100);
-        ChambreRose chambre = new ChambreRose(chrono);
+        Scanner scanner = new Scanner(System.in);
+        ChambreRose chambre = new ChambreRose(chrono, scanner);
 
         assertEquals("Chambre Rose", chambre.getNom());
     }
@@ -40,7 +43,8 @@ public class ChambreRoseTest {
     @Test
     void testNumeroChambre() {
         Chronometre chrono = new Chronometre(100);
-        ChambreRose chambre = new ChambreRose(chrono);
+        Scanner scanner = new Scanner(System.in);
+        ChambreRose chambre = new ChambreRose(chrono, scanner);
 
         assertEquals(4, chambre.getNumero());
     }
@@ -48,7 +52,8 @@ public class ChambreRoseTest {
     @Test
     void testChambreEstUnePiece() {
         Chronometre chrono = new Chronometre(100);
-        ChambreRose chambre = new ChambreRose(chrono);
+        Scanner scanner = new Scanner(System.in);
+        ChambreRose chambre = new ChambreRose(chrono, scanner);
 
         assertInstanceOf(Piece.class, chambre);
     }
@@ -56,7 +61,8 @@ public class ChambreRoseTest {
     @Test
     void testChambreEstJouable() {
         Chronometre chrono = new Chronometre(100);
-        ChambreRose chambre = new ChambreRose(chrono);
+        Scanner scanner = new Scanner(System.in);
+        ChambreRose chambre = new ChambreRose(chrono, scanner);
 
         assertInstanceOf(Jouable.class, chambre);
     }

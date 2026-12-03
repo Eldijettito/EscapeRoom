@@ -13,9 +13,10 @@ public class EnigmeTicket extends Enigme {
      * Construit l'énigme du ticket mystérieux avec son titre et le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé utilisé pour gérer le temps et les malus
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeTicket(Chronometre chrono) {
-        super("Le ticket mystérieux", chrono);
+    public EnigmeTicket(Chronometre chrono, Scanner scanner) {
+        super("Le ticket mystérieux", chrono, scanner);
     }
 
     /**
@@ -25,7 +26,6 @@ public class EnigmeTicket extends Enigme {
     @Override
     public void jouer() {
 
-        Scanner scanner = new Scanner(System.in);
         boolean resolu = false;
 
         System.out.println("Vous trouvez un ticket de cinéma sous votre siège.");

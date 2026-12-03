@@ -1,5 +1,6 @@
 package src;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * Reprsénte la Chambre rose, 4ème niveau du jeu.
@@ -10,15 +11,18 @@ import java.util.ArrayList;
 public class ChambreRose extends Piece implements Jouable {
     private final Chronometre chrono;
     private EtatChambre etat = EtatChambre.VERROUILLEE;
+    private final Scanner scanner;
     
     /**
      * Construit la chambre rose et lui associe le chronomètre du jeu.
      * 
      * @param chrono
+     * @param scanner
      */
-    public ChambreRose(Chronometre chrono) {
+    public ChambreRose(Chronometre chrono, Scanner scanner) {
         super("Chambre Rose", 4);
         this.chrono = chrono;
+        this.scanner = scanner;
     }
 
     /**   
@@ -64,9 +68,9 @@ public void jouerNiveau() {
     afficherDescription();
 
     ArrayList<Enigme> enigmes = new ArrayList<>();
-    enigmes.add(new EnigmePoupees(chrono));
-    enigmes.add(new EnigmeMiroir(chrono));
-    enigmes.add(new EnigmeBoiteMusique(chrono));
+    enigmes.add(new EnigmePoupees(chrono, scanner));
+    enigmes.add(new EnigmeMiroir(chrono, scanner));
+    enigmes.add(new EnigmeBoiteMusique(chrono, scanner));
 
     for (Enigme enigme : enigmes) {
 

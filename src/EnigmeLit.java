@@ -12,9 +12,10 @@ public class EnigmeLit extends Enigme {
      * Construit l'énigme de la fouille et lui associe le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé
+     * @param scanner le scanner partagé
      */
-    public EnigmeLit(Chronometre chrono) {
-        super("Fouille de la Zone de Réveil", chrono);
+    public EnigmeLit(Chronometre chrono, Scanner scanner) {
+        super("Fouille de la Zone de Réveil", chrono, scanner);
     }
     /**
      * Lance l'énigme de la fouille.
@@ -26,7 +27,7 @@ public class EnigmeLit extends Enigme {
      */
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
+        
         boolean aTrouveIndice = false;
 
         while (!aTrouveIndice) {

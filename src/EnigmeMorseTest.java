@@ -7,6 +7,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
+import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
 /**
@@ -36,7 +37,7 @@ class EnigmeMorseTest {
         try {
             System.setIn(new ByteArrayInputStream((reponse + "\n").getBytes()));
             System.setOut(new PrintStream(sortie, true));
-            new EnigmeMorse(null).jouer();
+            new EnigmeMorse(null, new Scanner(System.in)).jouer();
         } finally {
             System.setIn(ancienneEntree);
             System.setOut(ancienneSortie);

@@ -12,15 +12,14 @@ public class JustePrix extends Enigme {
     private int prixMystere;
 
     // Constructeur : Vincent Lagaffe choisit un prix au hasard
-    public JustePrix(Chronometre chrono) {
-        super("JustePrix", chrono);
+    public JustePrix(Chronometre chrono, Scanner scanner) {
+        super("JustePrix", chrono, scanner);
         Random random = new Random();
         this.prixMystere = PRIX_MIN + random.nextInt(PRIX_MAX - PRIX_MIN + 1);
     }
 
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
         justePrix(scanner);
     }
 

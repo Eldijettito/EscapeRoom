@@ -13,9 +13,10 @@ public class EnigmePoupees extends Enigme {
     /**
      * Construit l'énigme des poupées et lui associe le chronomètre du jeu.
      * @param chrono le chronomètre du jeu
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmePoupees(Chronometre chrono){
-        super("Les poupées", chrono);
+    public EnigmePoupees(Chronometre chrono, Scanner scanner){
+        super("Les poupées", chrono, scanner);
     }
 
     /**    
@@ -57,19 +58,16 @@ public class EnigmePoupees extends Enigme {
 
         Affichage.separation();
 
-        Scanner scanner = new Scanner(System.in);
         int choix = 0;
 
         while (choix != 1 && !chrono.estTermine()){
             System.out.print("Votre réponse : ");
-            if (scanner.hasNextInt()) {
-
-                choix = scanner.nextInt();
-            } else {
-                scanner.next();
-                choix = 0;
-                System.out.println("Réponse invalide ! Entrez un chiffre.");
-                continue;
+           try {
+    choix = Integer.parseInt(scanner.nextLine().trim());
+} catch (NumberFormatException e) {
+    choix = 0;
+    System.out.println("Réponse invalide ! Entrez un chiffre.");
+    continue;
 }
         if (chrono.estTermine()){
                 return;

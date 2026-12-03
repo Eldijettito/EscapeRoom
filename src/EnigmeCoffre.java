@@ -12,9 +12,10 @@ public class EnigmeCoffre extends Enigme {
      * Construit l'énigme du coffre et lui associe le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeCoffre(Chronometre chrono) {
-        super("Le Coffre de la Salle Principale", chrono);
+    public EnigmeCoffre(Chronometre chrono, Scanner scanner) {
+        super("Le Coffre de la Salle Principale", chrono, scanner);
     }
       /**
      * Lance l'énigme du coffre.
@@ -25,7 +26,6 @@ public class EnigmeCoffre extends Enigme {
      */
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
         boolean codeTrouve = false;
 
         System.out.println("Vous êtes de retour devant le lourd coffre métallique du début.");

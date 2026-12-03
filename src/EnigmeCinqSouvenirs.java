@@ -39,9 +39,10 @@ public class EnigmeCinqSouvenirs extends Enigme {
      * Construit l'énigme des cinq souvenirs.
      *
      * @param chrono chronomètre partagé du jeu
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeCinqSouvenirs(Chronometre chrono) {
-        super("Les Cinq Souvenirs", chrono);
+    public EnigmeCinqSouvenirs(Chronometre chrono, Scanner scanner) {
+        super("Les Cinq Souvenirs", chrono, scanner);
     }
 
     /**
@@ -50,7 +51,6 @@ public class EnigmeCinqSouvenirs extends Enigme {
      */
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
 
         pause(1000);
         System.out.println("Le portail est verrouillé par un cadenas à cinq chiffres.");

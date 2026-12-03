@@ -1,5 +1,6 @@
 package src;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * Représente la Cave, niveau du jeu.
@@ -8,6 +9,8 @@ import java.util.ArrayList;
  * @author Bryann Levarlet
  */
 public class Cave extends Piece implements Jouable {
+    /** Scanner utilisé pour lire les entrées de l'utilisateur. */
+    private Scanner scanner;
    /**Chronomètre partagé par toutes les énigmes de la cave. */
     private final Chronometre chrono;
     /** État de la porte principale : verrouillée tant que toutes les énigmes ne sont pas résolues. */
@@ -17,10 +20,12 @@ public class Cave extends Piece implements Jouable {
      * Construit la cave et lui associe le chronomètre du jeu.
      * 
      * @param chrono le chronomètre partagé
+     * @param scanner le scanner partagé
      */
-    public Cave(Chronometre chrono) {
+    public Cave(Chronometre chrono, Scanner scanner) {
         super("Cave", 5);
         this.chrono = chrono;
+        this.scanner = scanner;
     }
      /**
      * Affiche le titre du niveau et le texte d'introduction
@@ -58,11 +63,11 @@ public class Cave extends Piece implements Jouable {
 
         // On liste les énigmes/étapes de façon linéaire, héritant toutes de Enigme
         ArrayList<Enigme> enigmes = new ArrayList<>();
-        enigmes.add(new EnigmeMorse(chrono));
-        enigmes.add(new EnigmeLit(chrono));
-        enigmes.add(new EnigmeBibliotheque(chrono));
-        enigmes.add(new EnigmePetiteSalle(chrono));
-        enigmes.add(new EnigmeCoffre(chrono));
+        enigmes.add(new EnigmeMorse(chrono, scanner));
+        enigmes.add(new EnigmeLit(chrono, scanner));
+        enigmes.add(new EnigmeBibliotheque(chrono, scanner));
+        enigmes.add(new EnigmePetiteSalle(chrono, scanner));
+        enigmes.add(new EnigmeCoffre(chrono, scanner));
 
         for (Enigme enigme : enigmes) {
             if (chrono.estTermine()) {

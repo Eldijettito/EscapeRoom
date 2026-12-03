@@ -1,5 +1,4 @@
 package src;
-
 import java.util.Scanner;
 
 /**
@@ -21,7 +20,7 @@ public class EnigmePorteGelee extends Enigme {
      * @param piece la pièce glacée
      */
     public EnigmePorteGelee(Chronometre chrono, Scanner scanner, PieceGlacee piece) {
-        super("La porte gelee", chrono);
+        super("La porte gelee", chrono, scanner);
         this.scanner = scanner;
         this.piece = piece;
     }

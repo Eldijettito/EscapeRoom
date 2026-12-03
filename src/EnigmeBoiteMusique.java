@@ -15,9 +15,10 @@ public class EnigmeBoiteMusique extends Enigme {
      * Construit l'énigme de la boîte à musique et lui associe le chronomètre du jeu.
      * 
      * @param chrono le chronomètre du jeu
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeBoiteMusique(Chronometre chrono) {
-        super("Enigme Boîte à Musique", chrono);
+    public EnigmeBoiteMusique(Chronometre chrono, Scanner scanner) {
+        super("Enigme Boîte à Musique", chrono, scanner);
     }
     
     /**  
@@ -57,18 +58,14 @@ public class EnigmeBoiteMusique extends Enigme {
 
     System.out.println("Les chiffres ont disparu !");
 
-
-Scanner scanner = new Scanner(System.in);
-
 int reponse = 0;
 
 while (reponse != 4271 && !chrono.estTermine()) {
 
     System.out.print("Entrez les 4 chiffres dans le bon ordre : ");
-    if (scanner.hasNextInt()) {
-    reponse = scanner.nextInt();
-} else {
-    scanner.next();
+    try {
+    reponse = Integer.parseInt(scanner.nextLine().trim());
+} catch (NumberFormatException e) {
     reponse = 0;
     System.out.println("Réponse invalide ! Entrez les 4 chiffres.");
     continue;

@@ -16,9 +16,10 @@ public class EnigmeProjecteur extends Enigme {
      * Construit l'énigme du projecteur avec son titre et le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé utilisé pour gérer le temps et les malus
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeProjecteur(Chronometre chrono) {
-        super("Le projecteur", chrono);
+    public EnigmeProjecteur(Chronometre chrono, Scanner scanner) {
+        super("Le projecteur", chrono, scanner);
     }
 
     /**
@@ -28,7 +29,6 @@ public class EnigmeProjecteur extends Enigme {
     @Override
     public void jouer() {
 
-        Scanner scanner = new Scanner(System.in);
         boolean resolu = false;
 
         System.out.println("Vous entrez dans une cabine sombre.");

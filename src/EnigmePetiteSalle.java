@@ -21,9 +21,10 @@ public class EnigmePetiteSalle extends Enigme {
      * Construit l'énigme de la petite salle et lui associe le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé
+     * @param scanner le scanner partagé
      */
-    public EnigmePetiteSalle(Chronometre chrono) {
-        super("La Petite Salle Secrète", chrono);
+    public EnigmePetiteSalle(Chronometre chrono, Scanner scanner) {
+        super("La Petite Salle Secrète", chrono, scanner);
     }
      /**
      * Lance l'énigme de la petite salle.
@@ -36,7 +37,6 @@ public class EnigmePetiteSalle extends Enigme {
      */
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
         
         System.out.println("Vous arrivez dans un couloir sombre doté d'une petite porte fermée par un vieux cadenas rouillé.");
 

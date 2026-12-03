@@ -13,9 +13,10 @@ public class EnigmeNeTeRetournePas extends Enigme {
      * Construit la troisième énigme du cinéma avec son titre et le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé utilisé pour gérer le temps et les malus
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeNeTeRetournePas(Chronometre chrono) {
-        super("Ne te retourne pas", chrono);
+    public EnigmeNeTeRetournePas(Chronometre chrono, Scanner scanner) {
+        super("Ne te retourne pas", chrono, scanner);
     }
 
     /**
@@ -26,7 +27,6 @@ public class EnigmeNeTeRetournePas extends Enigme {
     @Override
     public void jouer() {
 
-        Scanner scanner = new Scanner(System.in);
         boolean resolu = false;
 
         System.out.println("Le projecteur s'arrête brutalement.");

@@ -1,5 +1,6 @@
 package src;
 
+import java.util.Scanner;
 
 public class TestCinema{
 
@@ -8,7 +9,8 @@ public class TestCinema{
         chrono.demarrer();
 
         // Creation du cinema
-        Cinema cinema = new Cinema(chrono);
+        Scanner scanner = new Scanner(System.in);
+        Cinema cinema = new Cinema(chrono, scanner);
 
         // Lancement du niveau
         cinema.jouerNiveau();

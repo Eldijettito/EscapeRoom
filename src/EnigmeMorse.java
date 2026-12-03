@@ -12,9 +12,10 @@ public class EnigmeMorse extends Enigme {
      * Construit l'énigme du Morse et lui associe le chronomètre du jeu.
      *
      * @param chrono le chronomètre partagé
+     * @param scanner le scanner partagé
      */
-    public EnigmeMorse(Chronometre chrono) {
-        super("La Porte et le Morse", chrono);
+    public EnigmeMorse(Chronometre chrono, Scanner scanner) {
+        super("La Porte et le Morse", chrono, scanner);
     }
     /**
      * Lance l'énigme du Morse.
@@ -26,7 +27,7 @@ public class EnigmeMorse extends Enigme {
      */
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
+        
         System.out.println("Vous courez vers le fond de la cave pour fuir, mais...");
         System.out.println("La porte est fermée à double tour ! Un terminal lumineux clignote à côté d'elle.");
         System.out.println("Sur l'écran, un signal en Morse clignote lourdement : '.----+..---+.....'");

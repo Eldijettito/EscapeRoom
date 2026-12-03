@@ -1,13 +1,17 @@
 package src;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
 
         Chronometre chrono = new Chronometre(1800);
         chrono.demarrer();
 
-        Cinema cinema = new Cinema(chrono);
-        ChambreRose chambre = new ChambreRose(chrono);
+        Cinema cinema = new Cinema(chrono, scanner);
+        ChambreRose chambre = new ChambreRose(chrono, scanner);
 
         System.out.println("Niveau" + cinema.getNumero());
         System.out.println("Nom de la pièce: " + cinema.getNom());
@@ -19,7 +23,7 @@ if (!cinema.estTerminee() || chrono.estTermine()) {
     return;
 }
 
-PieceGlacee chambreFroide = new PieceGlacee(chrono);
+PieceGlacee chambreFroide = new PieceGlacee(chrono, scanner);
 chambreFroide.jouerNiveau();
 
 if (!chambreFroide.estTerminee() || chrono.estTermine()) {
@@ -34,14 +38,14 @@ if (!chambre.estTerminee() || chrono.estTermine()) {
     return;
 }
 
-    Cave cave = new Cave(chrono);
+    Cave cave = new Cave(chrono, scanner);
     cave.jouerNiveau();
 
 if (!cave.estTerminee() || chrono.estTermine()) {
     System.out.println("Fin de la partie !");
     return;
 }
-    Foret foret = new Foret(chrono);
+    Foret foret = new Foret(chrono, scanner);
     foret.jouerNiveau();
 
 if (!foret.estTerminee() || chrono.estTermine()) {

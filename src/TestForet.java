@@ -1,5 +1,7 @@
 package src;
 
+import java.util.Scanner;
+
 /**
  * Classe de test du niveau Forêt de l'Escape Game.
  *
@@ -25,7 +27,8 @@ public class TestForet {
         Chronometre chrono = new Chronometre(600);
         chrono.demarrer();
 
-        Foret foret = new Foret(chrono);
+        Scanner scanner = new Scanner(System.in);
+        Foret foret = new Foret(chrono, scanner);
 
         foret.jouerNiveau();
     }

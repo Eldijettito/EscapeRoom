@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
 /**
@@ -39,7 +40,7 @@ class EnigmeLitTest {
         try {
             System.setIn(new ByteArrayInputStream((saisie + "\n").getBytes()));
             System.setOut(new PrintStream(sortie, true));
-            new EnigmeLit(null).jouer();
+            new EnigmeLit(null, new Scanner(System.in)).jouer();
         } catch (NoSuchElementException e) {
             // Normal : l'énigme n'est pas terminée, elle redemande un choix et il n'y a plus de saisie.
         } finally {

@@ -1,5 +1,6 @@
 package src;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * Correspond au Cinéma, 1er niveau du jeu.
@@ -15,14 +16,18 @@ public class Cinema extends Piece implements Jouable {
     /** État actuel de la chambre (verrouillée par défaut). */
     private EtatChambre etat = EtatChambre.VERROUILLEE;
 
+    private final Scanner scanner;
+
     /**
      * Construit le niveau du cinéma avec son nom, son numéro d'ordre et le chronomètre du jeu.
      *
      * @param chrono le chronomètre utilisé pour vérifier l'expiration du temps
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public Cinema(Chronometre chrono) {
+    public Cinema(Chronometre chrono, Scanner scanner) {
         super("Cinema", 1);
         this.chrono = chrono;
+        this.scanner = scanner;
     }
 
     /**
@@ -56,9 +61,9 @@ public class Cinema extends Piece implements Jouable {
 
         ArrayList<Enigme> enigmes = new ArrayList<>();
 
-        enigmes.add(new EnigmeTicket(chrono));
-        enigmes.add(new EnigmeProjecteur(chrono));
-        enigmes.add(new EnigmeNeTeRetournePas(chrono));
+        enigmes.add(new EnigmeTicket(chrono, scanner));
+        enigmes.add(new EnigmeProjecteur(chrono, scanner));
+        enigmes.add(new EnigmeNeTeRetournePas(chrono, scanner));
 
         for (Enigme enigme : enigmes) {
 

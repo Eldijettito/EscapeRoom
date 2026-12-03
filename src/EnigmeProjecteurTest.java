@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.util.Scanner;
 
 /**
  * Fanny Bouffard
@@ -21,7 +22,8 @@ class EnigmeProjecteurTest {
     void testBonneReponse() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono, scanner);
 
         String entrees = "\n312\n";
         InputStream ancienneEntree = System.in;
@@ -46,7 +48,8 @@ class EnigmeProjecteurTest {
     void testMauvaiseReponse() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono);
+        Scanner scanner =new Scanner(System.in);
+        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono, scanner);
 
         String entrees = "\n123\n312\n";
         InputStream ancienneEntree = System.in;
@@ -77,7 +80,8 @@ class EnigmeProjecteurTest {
     void testPlusieursMauvaisesReponses() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono, scanner);
 
         String entrees = "\n123\n456\n312\n";
         InputStream ancienneEntree = System.in;
@@ -108,7 +112,8 @@ class EnigmeProjecteurTest {
     void testBatterieInitiale() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeProjecteur enigme = new EnigmeProjecteur(chrono, scanner);
 
         String entrees = "\n312\n";
         InputStream ancienneEntree = System.in;

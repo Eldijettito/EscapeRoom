@@ -10,6 +10,7 @@ import java.io.PrintStream;
 import java.util.NoSuchElementException;
 
 import org.junit.jupiter.api.Test;
+import java.util.Scanner;
 /**
  * Tests unitaires de l'énigme {@link EnigmeBibliotheque}.
  * <p>
@@ -39,7 +40,7 @@ class EnigmeBibliothequeTest {
         try {
             System.setIn(new ByteArrayInputStream((saisie + "\n").getBytes()));
             System.setOut(new PrintStream(sortie, true));
-            new EnigmeBibliotheque(null).jouer();
+            new EnigmeBibliotheque(null, new Scanner(System.in)).jouer();
         } catch (NoSuchElementException e) {
             // Normal : mauvaise réponse, l'énigme redemande et il n'y a plus de saisie.
         } finally {

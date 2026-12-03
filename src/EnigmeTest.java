@@ -9,6 +9,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
 
 public class EnigmeTest {
 
@@ -38,7 +39,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("1\n",
-            () -> new EnigmePoupees(chrono).jouer());
+            () -> new EnigmePoupees(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("BRAVO"));
     }
@@ -49,7 +50,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("2\n1\n",
-            () -> new EnigmePoupees(chrono).jouer());
+            () -> new EnigmePoupees(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("Pénalité : -10 secondes"));
         assertTrue(resultat.contains("BRAVO"));
@@ -62,7 +63,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("abc\n1\n",
-            () -> new EnigmePoupees(chrono).jouer());
+            () -> new EnigmePoupees(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("Réponse invalide"));
         assertTrue(resultat.contains("BRAVO"));
@@ -74,7 +75,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("3\n",
-            () -> new EnigmeMiroir(chrono).jouer());
+            () -> new EnigmeMiroir(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("BRAVO"));
     }
@@ -85,7 +86,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("1\n3\n",
-            () -> new EnigmeMiroir(chrono).jouer());
+            () -> new EnigmeMiroir(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("Pénalité : -10 secondes"));
         assertTrue(resultat.contains("BRAVO"));
@@ -98,7 +99,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("abc\n3\n",
-            () -> new EnigmeMiroir(chrono).jouer());
+            () -> new EnigmeMiroir(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("Réponse invalide"));
         assertTrue(resultat.contains("BRAVO"));
@@ -110,7 +111,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("4271\n",
-            () -> new EnigmeBoiteMusique(chrono).jouer());
+            () -> new EnigmeBoiteMusique(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("BRAVO"));
     }
@@ -121,7 +122,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("1234\n4271\n",
-            () -> new EnigmeBoiteMusique(chrono).jouer());
+            () -> new EnigmeBoiteMusique(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("Pénalité : -15 secondes"));
         assertTrue(resultat.contains("BRAVO"));
@@ -134,7 +135,7 @@ public class EnigmeTest {
         chrono.demarrer();
 
         String resultat = simuler("abc\n4271\n",
-            () -> new EnigmeBoiteMusique(chrono).jouer());
+            () -> new EnigmeBoiteMusique(chrono, new Scanner(System.in)).jouer());
 
         assertTrue(resultat.contains("Réponse invalide"));
         assertTrue(resultat.contains("BRAVO"));

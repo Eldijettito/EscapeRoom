@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.util.Scanner;
 
 /**
  * Fanny Bouffard
@@ -18,7 +19,8 @@ class CinemaTest {
     void testCinemaNonTermineAuDepart() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        Cinema cinema = new Cinema(chrono);
+        Scanner scanner = new Scanner(System.in);
+        Cinema cinema = new Cinema(chrono, scanner);
 
         assertFalse(cinema.estTerminee());
     }
@@ -31,7 +33,8 @@ class CinemaTest {
     void testCinemaTermineApresResolutionDesEnigmes() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        Cinema cinema = new Cinema(chrono);
+        Scanner scanner = new Scanner(System.in);
+        Cinema cinema = new Cinema(chrono, scanner);
 
         // Réponses correctes aux trois énigmes :
         // Ticket : 443
@@ -63,7 +66,8 @@ class CinemaTest {
     void testCinemaDejaTermine() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        Cinema cinema = new Cinema(chrono);
+        Scanner scanner = new Scanner(System.in);
+        Cinema cinema = new Cinema(chrono, scanner);
 
         // On vérifie qu'un niveau déjà terminé
         // ne peut pas être rejoué.
@@ -81,7 +85,8 @@ class CinemaTest {
         // À adapter selon le constructeur et les méthodes
         // disponibles dans ta classe Chronometre.
 
-        Cinema cinema = new Cinema(chrono);
+        Scanner scanner = new Scanner(System.in);
+        Cinema cinema = new Cinema(chrono, scanner);
 
         assertFalse(cinema.estTerminee());
     }

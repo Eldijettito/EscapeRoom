@@ -3,13 +3,12 @@ import java.util.Scanner;
 
 public class EnigmeBibliotheque extends Enigme {
 
-    public EnigmeBibliotheque(Chronometre chrono) {
-        super("La Bibliothèque", chrono);
+    public EnigmeBibliotheque(Chronometre chrono, Scanner scanner) {
+        super("La Bibliothèque", chrono, scanner);
     }
 
     @Override
     public void jouer() {
-        Scanner scanner = new Scanner(System.in);
         boolean reussite = false;
 
         System.out.println("Vous entrez dans une bibliothèque sombre remplie de vieux grimoires poussiéreux.");

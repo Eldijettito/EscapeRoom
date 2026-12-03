@@ -22,7 +22,7 @@ public class EnigmeCorpsCongele extends Enigme {
      * @param piece la pièce glacée
      */
     public EnigmeCorpsCongele(Chronometre chrono, Scanner scanner, PieceGlacee piece) {
-        super("Le corps congele", chrono);
+        super("Le corps congele", chrono, scanner);
         this.scanner = scanner;
         this.piece = piece;
     }

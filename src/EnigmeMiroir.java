@@ -14,9 +14,10 @@ public class EnigmeMiroir extends Enigme{
      * Construit l'énigme du miroir et lui associe le chronomètre du jeu.
      * 
      * @param chrono le chronomètre du jeu
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public EnigmeMiroir(Chronometre chrono) {
-        super("Enigme du miroir", chrono);
+    public EnigmeMiroir(Chronometre chrono, Scanner scanner){
+        super("Enigme du miroir", chrono, scanner);
     }
 
     /**   
@@ -45,19 +46,16 @@ public class EnigmeMiroir extends Enigme{
 
         Affichage.separation();
 
-    Scanner scanner = new Scanner(System.in);
-
     int choix = 0;
 
     while (choix != 3 && !chrono.estTermine()) {
 
         System.out.print("\nVotre réponse : ");
-        if (scanner.hasNextInt()) {
-            choix = scanner.nextInt();
-        } else {
-            scanner.next();
-            choix = 0;
-            System.out.println("Réponse invalide ! Entrez un chiffre.");
+        try {
+    choix = Integer.parseInt(scanner.nextLine().trim());
+} catch (NumberFormatException e) {
+    choix = 0;
+    System.out.println("Réponse invalide ! Entrez un chiffre.");
     continue;
 }
 

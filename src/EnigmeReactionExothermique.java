@@ -21,7 +21,7 @@ public class EnigmeReactionExothermique extends Enigme {
      * @param piece la pièce glacée
      */
     public EnigmeReactionExothermique(Chronometre chrono, Scanner scanner, PieceGlacee piece) {
-        super("La reaction exothermique", chrono);
+        super("La reaction exothermique", chrono, scanner);
         this.scanner = scanner;
         this.piece = piece;
     }

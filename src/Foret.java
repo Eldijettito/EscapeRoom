@@ -1,5 +1,7 @@
 package src;
 
+import java.util.Scanner;
+
 /**
  * Représente le sixième et dernier niveau de l'Escape Game : la forêt.
  * 
@@ -28,11 +30,12 @@ public class Foret extends Piece implements Jouable {
      * ainsi que son énigme.
      *
      * @param chrono chronomètre utilisé pendant le niveau
+     * @param scanner le scanner partagé
      */
-    public Foret(Chronometre chrono) {
+    public Foret(Chronometre chron, Scanner scanner) {
         super("Foret", 6);
         this.chrono = chrono;
-        this.enigmeFinale = new EnigmeCinqSouvenirs(chrono);
+        this.enigmeFinale = new EnigmeCinqSouvenirs(chrono, scanner);
     }
 
     /**

@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.util.Scanner;
 
 /**
  * Fanny Bouffard
@@ -20,7 +21,8 @@ class EnigmeNeTeRetournePasTest {
     void testResolutionDirecte() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono, scanner);
 
         String entrees = "2\n";
         InputStream ancienneEntree = System.in;
@@ -45,7 +47,7 @@ class EnigmeNeTeRetournePasTest {
     void testChoixSeRetournerAppliqueMalus() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono);
+        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono, new Scanner(System.in));
 
         String entrees = "1\n2\n";
         InputStream ancienneEntree = System.in;
@@ -76,7 +78,7 @@ class EnigmeNeTeRetournePasTest {
     void testSousEnigmeVoyellesBonneReponse() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono);
+        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono, new Scanner(System.in));
 
         String entrees = "3\n9\n2\n";
         InputStream ancienneEntree = System.in;
@@ -107,7 +109,7 @@ class EnigmeNeTeRetournePasTest {
     void testSousEnigmeVoyellesMauvaiseReponse() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono);
+        EnigmeNeTeRetournePas enigme = new EnigmeNeTeRetournePas(chrono, new Scanner(System.in));
 
         String entrees = "3\n5\n2\n";
         InputStream ancienneEntree = System.in;

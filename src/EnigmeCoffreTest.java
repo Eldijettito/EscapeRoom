@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
 /**
@@ -40,7 +41,7 @@ class EnigmeCoffreTest {
         try {
             System.setIn(new ByteArrayInputStream((saisie + "\n").getBytes()));
             System.setOut(new PrintStream(sortie, true));
-            new EnigmeCoffre(null).jouer();
+            new EnigmeCoffre(null, new Scanner(System.in)).jouer();
         } catch (NoSuchElementException e) {
             // Normal : mauvais code, l'énigme redemande et il n'y a plus de saisie.
         } finally {

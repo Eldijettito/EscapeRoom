@@ -1,5 +1,7 @@
 package src;
 
+import java.util.Scanner;
+
 /**
  * Reprséente une énigme du jeu
  * Classe abstraite qui définit les caractéristiques communes à toutes les énigmes
@@ -11,15 +13,18 @@ package src;
 public abstract class Enigme {
     private final String nom;
     protected final Chronometre chrono;
+    protected final Scanner scanner;
 
     /**
      * Initialise une énigme avec un nom et un chronomètre
      * @param nom de l'énigme
      * @param chrono partagé entre les énigmes
+     * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
-    public Enigme(String nom, Chronometre chrono) {
+    public Enigme(String nom, Chronometre chrono, Scanner scanner) {
         this.nom = nom;
         this.chrono = chrono;
+        this.scanner = scanner;
     }
 
     /**

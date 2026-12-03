@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.util.Scanner;
 
 /**
  *Fanny Bouffard
@@ -19,7 +20,8 @@ class EnigmeTicketTest {
     void testBonneReponse() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeTicket enigme = new EnigmeTicket(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeTicket enigme = new EnigmeTicket(chrono, scanner);
 
         String entrees = "443\n";
         InputStream ancienneEntree = System.in;
@@ -44,7 +46,8 @@ class EnigmeTicketTest {
     void testMauvaiseReponse() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeTicket enigme = new EnigmeTicket(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeTicket enigme = new EnigmeTicket(chrono, scanner);
 
         String entrees = "123\n443\n";
         InputStream ancienneEntree = System.in;
@@ -75,7 +78,8 @@ class EnigmeTicketTest {
     void testPlusieursMauvaisesReponses() {
         Chronometre chrono = new Chronometre(100);
         chrono.demarrer();
-        EnigmeTicket enigme = new EnigmeTicket(chrono);
+        Scanner scanner = new Scanner(System.in);
+        EnigmeTicket enigme = new EnigmeTicket(chrono, scanner);
 
         String entrees = "123\n456\n443\n";
         InputStream ancienneEntree = System.in;

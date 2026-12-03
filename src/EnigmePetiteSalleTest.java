@@ -9,6 +9,7 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.lang.reflect.Field;
 import java.util.NoSuchElementException;
+import java.util.Scanner;
 
 import org.junit.jupiter.api.Test;
 /**
@@ -40,7 +41,7 @@ class EnigmePetiteSalleTest {
         try {
             System.setIn(new ByteArrayInputStream((saisie + "\n").getBytes()));
             System.setOut(new PrintStream(sortie, true));
-            new EnigmePetiteSalle(null).jouer();
+            new EnigmePetiteSalle(null, new Scanner(System.in)).jouer();
         } catch (NoSuchElementException e) {
             // Normal : mauvaise réponse, l'énigme redemande et il n'y a plus de saisie.
         } finally {
