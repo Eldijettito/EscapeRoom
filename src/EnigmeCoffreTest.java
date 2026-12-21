@@ -51,7 +51,7 @@ class EnigmeCoffreTest {
         return sortie.toString();
     }
     /**
-     * Vérifie que le code {@code 7359} ouvre le coffre et donne
+     * Vérifie que le code {@code 7352} ouvre le coffre et donne
      * la grande clé de la porte de sortie.
      */
     @Test
