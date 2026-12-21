@@ -12,7 +12,7 @@ public class TestCave {
         Scanner scanner = new Scanner(System.in);
         Cave chambre = new Cave(chrono, scanner);
 
-        chambre.afficherDescription();
+        chambre.jouerNiveau();
 
     }
 }
