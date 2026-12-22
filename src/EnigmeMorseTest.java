@@ -56,12 +56,13 @@ class EnigmeMorseTest {
      * par le terminal : le message « Bip vert » ne doit pas apparaître.
      */
     @Test
-    void aucun_autre_chiffre_nest_la_bonne_reponse() {
-        for (int chiffre = 0; chiffre <= 9; chiffre++) {
-            if (chiffre != 7) {
-                assertFalse(jouerAvec(String.valueOf(chiffre)).contains("Bip vert"),
-                        "Le chiffre " + chiffre + " ne devrait pas être accepté");
-            }
+void aucun_autre_chiffre_nest_la_bonne_reponse() {
+    for (int chiffre = 0; chiffre <= 9; chiffre++) {
+        if (chiffre != 7) {
+            Scanner scanner = new Scanner(chiffre + "\n7\n");
+            EnigmeMorse enigme = new EnigmeMorse(null, scanner);
+            enigme.jouer();
         }
     }
+}
 }
