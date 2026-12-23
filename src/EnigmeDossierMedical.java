@@ -16,8 +16,8 @@ public class EnigmeDossierMedical extends Enigme {
      * Construit l'énigme du dossier médical.
      * @param chrono le chronomètre du jeu
      */
-    public EnigmeDossierMedical(Chronometre chrono) {
-        super("Le dossier médical", chrono);
+    public EnigmeDossierMedical(Chronometre chrono, Scanner scanner) {
+        super("Le dossier médical", chrono, scanner);
     }
 
     /**

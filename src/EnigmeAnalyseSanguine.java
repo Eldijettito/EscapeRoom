@@ -16,8 +16,8 @@ public class EnigmeAnalyseSanguine extends Enigme {
      * Construit l'énigme des analyses sanguines.
      * @param chrono le chronomètre du jeu
      */
-    public EnigmeAnalyseSanguine(Chronometre chrono) {
-        super("Les analyses sanguines", chrono);
+    public EnigmeAnalyseSanguine(Chronometre chrono,  Scanner scanner) {
+        super("Les analyses sanguines", chrono, scanner);
     }
 
     /**

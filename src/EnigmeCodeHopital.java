@@ -16,8 +16,8 @@ public class EnigmeCodeHopital extends Enigme {
      * Construit l'énigme du code de sortie.
      * @param chrono le chronomètre du jeu
      */
-    public EnigmeCodeHopital(Chronometre chrono) {
-        super("Le code de la porte", chrono);
+    public EnigmeCodeHopital(Chronometre chrono,  Scanner scanner) {
+        super("Le code de la porte", chrono, scanner);
     }
 
     /**
