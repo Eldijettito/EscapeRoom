@@ -26,7 +26,7 @@ public class JustePrix extends Enigme {
     private static final int MAXIMUM_MAX = 1000000;
 
     /** Nombre d'essais accordés au joueur. */
-    private static final int NB_ESSAIS = 5;
+    private static final int NB_ESSAIS = 10;
 
     /** Réponse secrète qui fait gagner immédiatement. */
     private static final int CODE_SECRET = 67;
