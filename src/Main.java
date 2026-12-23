@@ -52,5 +52,7 @@ if (!foret.estTerminee() || chrono.estTermine()) {
     System.out.println("Fin de la partie !");
     return;
 }
+JustePrix justePrix = new JustePrix(chrono, scanner);
+justePrix.jouer();
 }
 }
