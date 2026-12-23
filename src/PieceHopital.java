@@ -1,6 +1,7 @@
 package src;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 /**
  * Représente la chambre d'hôpital, 2ème niveau du jeu.
@@ -13,6 +14,7 @@ public class PieceHopital extends Piece implements Jouable {
 
     private final Chronometre chrono;
     private EtatHopital etat = EtatHopital.VERROUILLEE;
+    private final Scanner scanner;
 
     /**
      * Construit la pièce Hôpital et lui associe
@@ -20,9 +22,10 @@ public class PieceHopital extends Piece implements Jouable {
      *
      * @param chrono chronomètre du jeu
      */
-    public PieceHopital(Chronometre chrono) {
+    public PieceHopital(Chronometre chrono, Scanner scanner) {
         super("Hôpital", 2);
         this.chrono = chrono;
+        this.scanner = scanner;
     }
 
     /**
@@ -74,9 +77,9 @@ public class PieceHopital extends Piece implements Jouable {
 
         ArrayList<Enigme> enigmes = new ArrayList<>();
 
-        enigmes.add(new EnigmeDossierMedical(chrono));
-        enigmes.add(new EnigmeAnalyseSanguine(chrono));
-        enigmes.add(new EnigmeCodeHopital(chrono));
+        enigmes.add(new EnigmeDossierMedical(chrono, scanner));
+        enigmes.add(new EnigmeAnalyseSanguine(chrono, scanner));
+        enigmes.add(new EnigmeCodeHopital(chrono, scanner));
 
         for (Enigme enigme : enigmes) {
 
