@@ -48,7 +48,7 @@ public class EnigmeLit extends Enigme {
                 if (choixLit.equals("1")) {
                     System.out.println("\nDeux petits yeux rouges vous fixent... puis le rat détale. Rien d'autre.\n");
                 } else if (choixLit.equals("2")) {
-                    System.out.println("\nUne vieille photo déchirée d'un homme qui sourie à coté du coffre. Au dos : « Il ne l'a jamais quittée. »\n");
+                    System.out.println("\nUne vieille photo déchirée d'un homme qui sourit à coté du coffre. Au dos : « Il ne l'a jamais quittée. »\n");
                 } else if (choixLit.equals("3")) {
                     System.out.println("\nDe la poussière, une odeur de rance et un ressort rouillé qui vous pique le doigt. Fausse piste !\n");
                 } else {
