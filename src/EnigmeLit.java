@@ -27,7 +27,7 @@ public class EnigmeLit extends Enigme {
      */
     @Override
     public void jouer() {
-        
+
         boolean aTrouveIndice = false;
 
         while (!aTrouveIndice) {
@@ -38,15 +38,42 @@ public class EnigmeLit extends Enigme {
             String choix = scanner.nextLine().trim();
 
             if (choix.equals("1")) {
-                System.out.println("\n[LEURRE] Vous plongez vos mains dans les vieux matelas déchirés... Il n'y a rien d'autre que de la poussière et une odeur de rance. C'était une fausse piste !\n");
+                System.out.println("\n1 - Regarder sous le lit");
+                System.out.println("2 - Regarder derrière l'oreiller");
+                System.out.println("3 - Soulever le matelas");
+                System.out.print("Que faites-vous ? (1, 2 ou 3) : ");
+                String choixLit = scanner.nextLine().trim();
+
+                if (choixLit.equals("1")) {
+                    System.out.println("\n[LEURRE] Deux petits yeux rouges vous fixent... puis le rat détale. Rien d'autre.\n");
+                } else if (choixLit.equals("2")) {
+                    System.out.println("\nUne vieille photo déchirée. Au dos : « Il ne l'a jamais quittée. »\n");
+                } else if (choixLit.equals("3")) {
+                    System.out.println("\n[LEURRE] De la poussière, une odeur de rance et un ressort qui vous pique le doigt. Fausse piste !\n");
+                } else {
+                    System.out.println("Choix invalide.\n");
+                }
             } else if (choix.equals("2")) {
-                System.out.println("\nVous vous accroupissez près du squelette au sol...");
-                System.out.println("En inspectant de plus près la bague en argent terni à son doigt osseux, vous remarquez un chiffre gravé : [ 3 ] !");
-                Affichage.reussite("Chiffre débloqué : [ 3 ] (2ème chiffre du coffre).");
-                aTrouveIndice = true;
+                System.out.println("\n1 - Regarder dans le crâne");
+                System.out.println("2 - Regarder derrière lui");
+                System.out.println("3 - Regarder sa main");
+                System.out.print("Que faites-vous ? (1, 2 ou 3) : ");
+                String choixSquelette = scanner.nextLine().trim();
+
+                if (choixSquelette.equals("1")) {
+                    System.out.println("\nUne araignée sort d'une orbite vide. Vous reculez d'un bond !\n");
+                } else if (choixSquelette.equals("2")) {
+                    System.out.println("\nDes traits gravés sur le mur comptent les jours. La dernière ligne s'arrête net...\n");
+                } else if (choixSquelette.equals("3")) {
+                    System.out.println("\nSes doigts osseux serrent une bague en argent terni. Un chiffre y est gravé : [ 3 ] !");
+                    Affichage.reussite("Chiffre débloqué : [ 3 ] (2ème chiffre du coffre).");
+                    aTrouveIndice = true;
+                } else {
+                    System.out.println("Choix invalide.\n");
+                }
             } else {
                 System.out.println("Choix invalide. Entrez 1 ou 2.\n");
             }
         }
+        }
     }
-}
