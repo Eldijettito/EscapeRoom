@@ -32,6 +32,7 @@ public class EnigmeLit extends Enigme {
 
         while (!aTrouveIndice) {
             System.out.println("Vous retournez fouiller la zone du réveil, près du lourd coffre métallique.");
+            System.out.println("Devant vous un vieux lit de camp crasseux et à droite un squelette au sol");
             System.out.println("1 - Fouiller le vieux lit de camp crasseux");
             System.out.println("2 - Examiner le squelette au sol");
             System.out.print("Que faites-vous ? (1 ou 2) : ");
@@ -45,11 +46,11 @@ public class EnigmeLit extends Enigme {
                 String choixLit = scanner.nextLine().trim();
 
                 if (choixLit.equals("1")) {
-                    System.out.println("\n[LEURRE] Deux petits yeux rouges vous fixent... puis le rat détale. Rien d'autre.\n");
+                    System.out.println("\nDeux petits yeux rouges vous fixent... puis le rat détale. Rien d'autre.\n");
                 } else if (choixLit.equals("2")) {
-                    System.out.println("\nUne vieille photo déchirée. Au dos : « Il ne l'a jamais quittée. »\n");
+                    System.out.println("\nUne vieille photo déchirée d'un homme qui sourie à coté du coffre. Au dos : « Il ne l'a jamais quittée. »\n");
                 } else if (choixLit.equals("3")) {
-                    System.out.println("\n[LEURRE] De la poussière, une odeur de rance et un ressort qui vous pique le doigt. Fausse piste !\n");
+                    System.out.println("\nDe la poussière, une odeur de rance et un ressort rouillé qui vous pique le doigt. Fausse piste !\n");
                 } else {
                     System.out.println("Choix invalide.\n");
                 }
@@ -63,10 +64,10 @@ public class EnigmeLit extends Enigme {
                 if (choixSquelette.equals("1")) {
                     System.out.println("\nUne araignée sort d'une orbite vide. Vous reculez d'un bond !\n");
                 } else if (choixSquelette.equals("2")) {
-                    System.out.println("\nDes traits gravés sur le mur comptent les jours. La dernière ligne s'arrête net...\n");
+                    System.out.println("\nDes traits gravés sur le mur comptent les jours. La dernière s'arrête net...\n");
                 } else if (choixSquelette.equals("3")) {
                     System.out.println("\nSes doigts osseux serrent une bague en argent terni. Un chiffre y est gravé : [ 3 ] !");
-                    Affichage.reussite("Chiffre débloqué : [ 3 ] (2ème chiffre du coffre).");
+                    Affichage.reussite("Chiffre débloqué : [ 3 ].");
                     aTrouveIndice = true;
                 } else {
                     System.out.println("Choix invalide.\n");

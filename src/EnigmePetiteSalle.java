@@ -9,14 +9,7 @@ import java.util.Scanner;
  *
  * @author Bryann Levarlet
  */
-public class EnigmePetiteSalle extends Enigme {
-
-     /**
-     * Indique si le joueur possède la petite clé rouillée.
-     * Valeur fixée à {@code true} pour simuler la possession de la clé,
-     * en attendant une vraie gestion d'inventaire.
-     */
-    private static boolean possedeCleRouillee = true; 
+public class EnigmePetiteSalle extends Enigme { 
      /**
      * Construit l'énigme de la petite salle et lui associe le chronomètre du jeu.
      *
@@ -32,21 +25,16 @@ public class EnigmePetiteSalle extends Enigme {
      * Si le joueur n'a pas la clé rouillée, un message d'échec s'affiche et
      * l'énigme se termine immédiatement sans donner d'indice. Sinon, la porte
      * s'ouvre et le joueur doit répondre à la devinette (la réponse attendue
-     * est {@code 2}), redemandée tant qu'elle est fausse. La bonne réponse
-     * révèle le chiffre {@code 5}.
+     * est {@code 2}), redemandée tant qu'elle est fausse.
      */
     @Override
     public void jouer() {
         
-        System.out.println("Vous arrivez dans un couloir sombre doté d'une petite porte fermée par un vieux cadenas rouillé.");
-
-        if (!possedeCleRouillee) {
-            Affichage.echec("La porte est verrouillée. Il vous manque la petite clé rouillée ! Explorez d'abord la bibliothèque.");
-            return;
-        }
-
-        System.out.println("Vous insérez la petite clé... Clic ! La porte s'ouvre. Vous entrez dans la pièce exiguë.");
-        System.out.println("Sur un mur taché de suie, une phrase énigmatique est tracée au sang : ");
+        System.out.println("Vous continuez de fouiller la cave à la recherche de nouveaux indices.");
+        System.out.println("Vous tombez nez à nez avec une porte fermée par un cadenas rouillé...");
+        System.out.println("Vous insérez la petite clé... Clic ! La porte s'ouvre. Vous entrez dans la pièce.");
+        System.out.println("La pièce ressemble à un cellier : il y a plein d'étagères et beaucoup de choses y sont stockées.");
+        System.out.println("Sur un mur taché de suie, une phrase énigmatique est tracée en lettre de sang : ");
         System.out.println("Mon double, augmenté de six, permet d'atteindre dix. Quel est ce chiffre ?'");
         
         boolean reussite = false;

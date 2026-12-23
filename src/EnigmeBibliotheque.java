@@ -10,9 +10,11 @@ public class EnigmeBibliotheque extends Enigme {
     @Override
     public void jouer() {
         boolean reussite = false;
-
+        System.out.println("Vous décidez de fouiller la cave, vous tombez sur une grande porte en bois ...");
         System.out.println("Vous entrez dans une bibliothèque sombre remplie de vieux grimoires poussiéreux.");
-        System.out.println("Sur la table, les tranches de livres affichent une opération en chiffres romains : 'VIII / II - I = ?'");
+        System.out.println("Sur la table, les tranches de livres affichent une opération : (C - XLIV) / VII - XL / VIII = ?");
+        System.out.println("Indice : XL = 40 et C = 100");
+        System.out.println("XLV = 40 + 5 = 45");
 
         while (!reussite) {
             System.out.print("Entrez votre réponse : ");
