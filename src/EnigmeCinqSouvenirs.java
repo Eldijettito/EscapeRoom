@@ -26,7 +26,7 @@ public class EnigmeCinqSouvenirs extends Enigme {
     private static final String[] INDICES = {
         "Indice 1 : Le code contient cinq chiffres, un par lieu que vous avez traversé.",
         "Indice 2 : Les chiffres suivent l'ordre de votre parcours : Cinéma, Hôpital, Pièce glacée, Chambre rose, Cave.",
-        "Indice 3 : Cinéma = 1er chiffre du ticket. Hôpital = dossier médical. "
+        "Indice 3 : Cinéma = 1er chiffre du ticket. Hôpital = Analyse sanguine. "
                 + "Pièce glacée = numéro du bon réactif. "
                 + "Chambre rose = 1er chiffre de la séquence de la boîte à musique."
     };
