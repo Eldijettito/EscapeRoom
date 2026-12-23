@@ -22,6 +22,13 @@ if (!cinema.estTerminee() || chrono.estTermine()) {
     System.out.println("Fin de la partie !");
     return;
 }
+PieceHopital hopital = new PieceHopital(chrono, scanner);
+hopital.jouerNiveau();
+
+if (!hopital.estTerminee() || chrono.estTermine()) {
+    System.out.println("Fin de la partie !");
+    return;
+}
 
 PieceGlacee chambreFroide = new PieceGlacee(chrono, scanner);
 chambreFroide.jouerNiveau();
