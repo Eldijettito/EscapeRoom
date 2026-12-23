@@ -3,30 +3,30 @@ package src;
 import java.util.Scanner;
 
 /**
- * Représente l'énigme finale de la forêt : les cinq souvenirs.
+ * Représente l'énigme finale de la forêt : les quatre souvenirs.
  *
- * Le joueur doit saisir un code à cinq chiffres correspondant aux indices
- * découverts dans les cinq lieux précédents. Chaque mauvaise réponse entraîne
+ * Le joueur doit saisir un code à quatre chiffres correspondant aux indices
+ * découverts dans les quatre lieux précédents. Chaque mauvaise réponse entraîne
  * une pénalité de dix secondes et révèle progressivement un indice.
  *
  * @author Ramy Djama
- * @version 1.0
+ * @version 1.2
  * @see Enigme
  * @see Foret
  */
 public class EnigmeCinqSouvenirs extends Enigme {
 
-    /** Code final à cinq chiffres permettant de déverrouiller le portail. */
-    private static final String CODE_FINAL = "45247";
+    /** Code final : cinéma (4), pièce glacée (2), chambre rose (4), cave (7). */
+    private static final String CODE_FINAL = "4247";
 
     /** Pénalité en secondes pour chaque mauvaise réponse. */
     private static final int MALUS = 10;
 
     /** Indices progressifs proposés après chaque erreur. */
     private static final String[] INDICES = {
-        "Indice 1 : Le code contient cinq chiffres, un par lieu que vous avez traversé.",
-        "Indice 2 : Les chiffres suivent l'ordre de votre parcours : Cinéma, Hôpital, Pièce glacée, Chambre rose, Cave.",
-        "Indice 3 : Cinéma = 1er chiffre du ticket. Pièce glacée = numéro du bon réactif. Chambre rose = 1er chiffre de la séquence de la boîte à musique."
+        "Indice 1 : Les chiffres suivent l'ordre de votre parcours : Cinéma, Pièce glacée, Chambre rose, Cave.",
+        "Indice 2 : Cinéma = 1er chiffre du ticket. Pièce glacée = numéro du bon réactif.",
+        "Indice 3 : Chambre rose = 1er chiffre de la boîte à musique. Cave = chiffre du terminal Morse."
     };
 
     /** Indique si l'énigme a été résolue. */
@@ -36,13 +36,13 @@ public class EnigmeCinqSouvenirs extends Enigme {
     private int nbErreurs = 0;
 
     /**
-     * Construit l'énigme des cinq souvenirs.
+     * Construit l'énigme des quatre souvenirs.
      *
      * @param chrono chronomètre partagé du jeu
      * @param scanner utilisé pour lire les entrées de l'utilisateur
      */
     public EnigmeCinqSouvenirs(Chronometre chrono, Scanner scanner) {
-        super("Les Cinq Souvenirs", chrono, scanner);
+        super("Les Quatre Souvenirs", chrono, scanner);
     }
 
     /**
@@ -53,23 +53,22 @@ public class EnigmeCinqSouvenirs extends Enigme {
     public void jouer() {
 
         pause(1000);
-        System.out.println("Le portail est verrouillé par un cadenas à cinq chiffres.");
-        System.out.println("Gravés sur le métal, cinq symboles vous rappellent votre parcours :");
+        System.out.println("Le portail est verrouillé par un cadenas à quatre chiffres.");
+        System.out.println("Gravés sur le métal, quatre symboles vous rappellent votre parcours :");
         System.out.println("1. Le cinéma        : un indice de la dernière séance");
-        System.out.println("2. L'hôpital        : une information du dossier médical");
-        System.out.println("3. La pièce glacée  : la réaction chimique");
-        System.out.println("4. La chambre rose  : la boîte à musique");
-        System.out.println("5. La cave          : un indice découvert pendant l'exploration");
+        System.out.println("2. La pièce glacée  : la réaction chimique");
+        System.out.println("3. La chambre rose  : la boîte à musique");
+        System.out.println("4. La cave          : un indice découvert pendant l'exploration");
         System.out.println("\nLe brouillard s'épaissit autour de vous...");
 
         while (!resolue && !chrono.estTermine()) {
 
             System.out.println("\nTemps restant : " + chrono.tempsRestant() + " secondes");
-            System.out.print("Entrez le code à cinq chiffres : ");
+            System.out.print("Entrez le code à quatre chiffres : ");
             String reponse = scanner.nextLine().trim();
 
-            if (!reponse.matches("\\d{5}")) {
-                System.out.println("Le cadenas attend exactement cinq chiffres.");
+            if (!reponse.matches("\\d{4}")) {
+                System.out.println("Le cadenas attend exactement quatre chiffres.");
             } else if (reponse.equals(CODE_FINAL)) {
                 System.out.println("Le cadenas s'ouvre dans un déclic...");
                 resolue = true;

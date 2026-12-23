@@ -32,7 +32,7 @@ public class Foret extends Piece implements Jouable {
      * @param chrono chronomètre utilisé pendant le niveau
      * @param scanner le scanner partagé
      */
-    public Foret(Chronometre chron, Scanner scanner) {
+    public Foret(Chronometre chrono, Scanner scanner) {
         super("Foret", 6);
         this.chrono = chrono;
         this.enigmeFinale = new EnigmeCinqSouvenirs(chrono, scanner);
