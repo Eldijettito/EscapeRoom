@@ -4,70 +4,75 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 import java.io.InputStream;
+import java.io.IOException;
+import java.io.PipedInputStream;
+import java.io.PipedOutputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Tests d'intégration du niveau Hôpital.
+ *
+ *
+ * PieceHopitalIT
  */
 public class PieceHopitalIT {
 
-    /**
-     * Simule le clavier : chaque lecture ne renvoie qu'une seule ligne.
-     * Sans cela, le Scanner de la première énigme avale toutes les réponses.
-     */
     private void simulerReponses(String reponses, Runnable action) {
         InputStream entreeOriginale = System.in;
-        String[] lignes = reponses.split("\n");
 
-        InputStream clavier = new InputStream() {
-            private int suivante = 0;
+        try (PipedInputStream entree = new PipedInputStream();
+             PipedOutputStream sortie = new PipedOutputStream(entree)) {
 
-            @Override
-            public int read() {
-                throw new UnsupportedOperationException();
-            }
+            System.setIn(entree);
 
-            @Override
-            public int read(byte[] tampon, int debut, int longueur) {
-                if (suivante >= lignes.length) {
-                    return -1;
+            Thread joueur = new Thread(() -> {
+                try {
+                    for (String reponse : reponses.split("\n")) {
+                        sortie.write(
+                            (reponse + "\n").getBytes(StandardCharsets.UTF_8)
+                        );
+                        sortie.flush();
+
+                        // Laisse chaque énigme lire sa réponse
+                        Thread.sleep(200);
+                    }
+                } catch (IOException | InterruptedException e) {
+                    Thread.currentThread().interrupt();
                 }
-                byte[] ligne = (lignes[suivante++] + "\n")
-                        .getBytes(StandardCharsets.UTF_8);
-                System.arraycopy(ligne, 0, tampon, debut, ligne.length);
-                return ligne.length;
-            }
-        };
+            });
 
-        try {
-            System.setIn(clavier);
+            joueur.start();
             action.run();
+            joueur.join();
+
+        } catch (IOException | InterruptedException e) {
+            fail("Erreur pendant la simulation : " + e.getMessage());
         } finally {
             System.setIn(entreeOriginale);
         }
     }
 
-    private Chronometre nouveauChrono() {
-        Chronometre chrono = new Chronometre(100);
-        chrono.demarrer();
-        return chrono;
-    }
-
     @Test
     void testHopitalComplet() {
-        PieceHopital hopital = new PieceHopital(nouveauChrono());
+        Chronometre chrono = new Chronometre(100);
+        chrono.demarrer();
 
-        simulerReponses("34\n5\n345\n", hopital::jouerNiveau);
+        PieceHopital hopital = new PieceHopital(chrono);
+
+        simulerReponses("34\n5\n345\n",
+            () -> hopital.jouerNiveau());
 
         assertTrue(hopital.estTerminee());
     }
 
     @Test
     void testHopitalAvecErreurs() {
-        Chronometre chrono = nouveauChrono();
+        Chronometre chrono = new Chronometre(100);
+        chrono.demarrer();
+
         PieceHopital hopital = new PieceHopital(chrono);
 
-        simulerReponses("12\n34\n2\n5\n123\n345\n", hopital::jouerNiveau);
+        simulerReponses("12\n34\n2\n5\n123\n345\n",
+            () -> hopital.jouerNiveau());
 
         assertTrue(hopital.estTerminee());
         assertTrue(chrono.tempsRestant() <= 70);
@@ -75,8 +80,10 @@ public class PieceHopitalIT {
 
     @Test
     void testGameOver() {
-        Chronometre chrono = nouveauChrono();
+        Chronometre chrono = new Chronometre(100);
+        chrono.demarrer();
         chrono.ajouterMalus(100);
+
         PieceHopital hopital = new PieceHopital(chrono);
 
         hopital.jouerNiveau();
@@ -87,13 +94,18 @@ public class PieceHopitalIT {
 
     @Test
     void testHopitalDejaTermine() {
-        PieceHopital hopital = new PieceHopital(nouveauChrono());
+        Chronometre chrono = new Chronometre(100);
+        chrono.demarrer();
 
-        simulerReponses("34\n5\n345\n", hopital::jouerNiveau);
+        PieceHopital hopital = new PieceHopital(chrono);
+
+        simulerReponses("34\n5\n345\n",
+            () -> hopital.jouerNiveau());
+
         assertTrue(hopital.estTerminee());
 
         hopital.jouerNiveau();
+
         assertTrue(hopital.estTerminee());
     }
 }
-
