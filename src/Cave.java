@@ -43,7 +43,6 @@ public class Cave extends Piece implements Jouable {
     }
     /**
      * Lance le niveau de la cave.
-     * <p>
      * Les énigmes s'enchaînent dans un ordre fixe : Morse, lit, bibliothèque,
      * petite salle puis coffre. Le niveau s'arrête sur un game over dès que
      * le chronomètre est écoulé. Si toutes les énigmes sont résolues

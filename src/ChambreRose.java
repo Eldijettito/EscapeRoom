@@ -103,7 +103,9 @@ public void jouerNiveau() {
         etat = EtatChambre.OUVERTE;
 
         Affichage.victoire("La porte de la chambre rose s'ouvre lentement...\n"
-        +"Vous pouvez maintenant passer à la pièce suivante.");
+        +"Au bout d'un long couloir, vous apercevez enfin la lumière du jour !"
+        +"Le coeur battant vous vous approchez de la sortie. Vous êtes libre ..."
+        +"A peine vous sentez l'aire frais qu'un violent coup s'abat sur votre crâne. La lumière s'éloigne... puis tout devient noir.");
     }
 }
 
